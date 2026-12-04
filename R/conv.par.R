@@ -1,5 +1,5 @@
 "conv.par" <-
-  function(x, n.chains, Rupper.keep = TRUE) {
+  function(x, n.chains, Rupper.keep = TRUE) { # nolint: object_name_linter.
     m <- ncol(x)
     n <- nrow(x)
 
@@ -27,9 +27,9 @@
     if (!is.na(W) && (W > 1.e-8) && (n.chains > 1)) { # non-degenerate case
 
       B <- n * var(xdot)
-      varW <- var(s2) / m
-      varB <- B^2 * 2 / (m - 1)
-      covWB <- (n / m) * (var(s2, xdot^2) - 2 * muhat * var(s2, xdot))
+      varW <- var(s2) / m # nolint: object_name_linter.
+      varB <- B^2 * 2 / (m - 1) # nolint: object_name_linter.
+      covWB <- (n / m) * (var(s2, xdot^2) - 2 * muhat * var(s2, xdot)) # nolint: object_name_linter.
       sig2hat <- ((n - 1) * W + B) / n
 
       # Posterior interval post.range combines all uncertainties

@@ -4,17 +4,19 @@
     n.chains = 3, n.iter = 2000, n.burnin = floor(n.iter / 2),
     n.thin = max(1, floor(n.chains * (n.iter - n.burnin) / n.sims)), n.sims = 1000,
     bin = (n.iter - n.burnin) / n.thin,
-    debug = FALSE, DIC = TRUE, digits = 5, codaPkg = FALSE,
+    debug = FALSE, DIC = TRUE, digits = 5, codaPkg = FALSE, # nolint: object_name_linter.
     bugs.directory = "c:/Program Files/WinBUGS14/",
     program = c("WinBUGS", "OpenBUGS", "winbugs", "openbugs"),
     working.directory = NULL,
+    # nolint start: object_name_linter.
     clearWD = FALSE, useWINE = .Platform$OS.type != "windows", WINE = NULL,
     newWINE = TRUE, WINEPATH = NULL, bugs.seed = NULL, summary.only = FALSE,
+    # nolint end
     save.history = !summary.only, over.relax = FALSE
   ) {
     if (!is.null(working.directory)) {
       working.directory <- path.expand(working.directory)
-      savedWD <- getwd()
+      savedWD <- getwd() # nolint: object_name_linter.
       setwd(working.directory)
       on.exit(setwd(savedWD))
     }
@@ -49,7 +51,7 @@
     }
 
     ## Move to working drirectory or temporary directory when NULL
-    inTempDir <- FALSE
+    inTempDir <- FALSE # nolint: object_name_linter.
     if (is.null(working.directory)) {
       working.directory <- tempdir()
       if (useWINE) {
@@ -58,10 +60,10 @@
         Sys.chmod(working.directory, mode = "770")
         on.exit(Sys.chmod(working.directory, mode = "700"), add = TRUE)
       }
-      savedWD <- getwd()
+      savedWD <- getwd() # nolint: object_name_linter.
       setwd(working.directory)
       on.exit(setwd(savedWD), add = TRUE)
-      inTempDir <- TRUE
+      inTempDir <- TRUE # nolint: object_name_linter.
     }
 
     ## model.file is not a file name but a model function

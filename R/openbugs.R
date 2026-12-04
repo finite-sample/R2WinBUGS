@@ -13,21 +13,21 @@ openbugs <- function(
   }
 
   ## switching from bugs() to BRugsFit() notation
-  modelFile <- model.file
-  numChains <- n.chains
-  nBurnin <- n.burnin
-  nIter <- n.iter - n.burnin
-  nThin <- n.thin
+  modelFile <- model.file # nolint: object_name_linter.
+  numChains <- n.chains # nolint: object_name_linter.
+  nBurnin <- n.burnin # nolint: object_name_linter.
+  nIter <- n.iter - n.burnin # nolint: object_name_linter.
+  nThin <- n.thin # nolint: object_name_linter.
   if (DIC) parameters.to.save <- c(parameters.to.save, "deviance")
-  parametersToSave <- parameters.to.save
+  parametersToSave <- parameters.to.save # nolint: object_name_linter.
 
   ## Move to working drirectory or temporary directory when NULL
-  inTempDir <- FALSE
+  inTempDir <- FALSE # nolint: object_name_linter.
   if (is.null(working.directory)) {
     working.directory <- tempdir()
-    inTempDir <- TRUE
+    inTempDir <- TRUE # nolint: object_name_linter.
   }
-  savedWD <- getwd()
+  savedWD <- getwd() # nolint: object_name_linter.
   setwd(working.directory)
   on.exit(setwd(savedWD))
 
@@ -96,9 +96,9 @@ openbugs <- function(
   samples.array <- array(samples, c(n.saved.per.chain, numChains, ncol(samples)))
   dimnames(samples.array)[[3]] <- dimnames(samples)[[2]]
   if (DIC) {
-    DICOutput <- BRugs::dicStats()
+    DICOutput <- BRugs::dicStats() # nolint: object_name_linter.
   } else {
-    DICOutput <- NULL
+    DICOutput <- NULL # nolint: object_name_linter.
   }
   bugs.output <- as.bugs.array(
     sims.array = samples.array,

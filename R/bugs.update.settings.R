@@ -1,20 +1,20 @@
 "bugs.update.settings" <-
   function(n.burnin, bugs.directory) {
     if (is.R()) {
-      .fileCopy <- file.copy
+      .fileCopy <- file.copy # nolint: object_name_linter.
       .regexpr <- function(...) regexpr(..., useBytes = TRUE)
       .sub <- function(...) sub(..., useBytes = TRUE)
-      .writeBin <-
+      .writeBin <- # nolint: object_name_linter.
         if (getRversion() >= "2.10") {
           function(...) writeBin(..., useBytes = TRUE)
         } else {
           writeBin
         }
     } else {
-      .fileCopy <- splus.file.copy
+      .fileCopy <- splus.file.copy # nolint: object_name_linter.
       .regexpr <- regexpr
       .sub <- sub
-      .writeBin <- writeBin
+      .writeBin <- writeBin # nolint: object_name_linter.
     }
 
 

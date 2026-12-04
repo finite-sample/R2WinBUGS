@@ -141,10 +141,10 @@
         deviance <- all$sims.array[, , dim(sims.array)[3], drop = FALSE]
         if (!is.R()) dimnames(deviance) <- NULL
         dim(deviance) <- dim(deviance)[1:2]
-        pD <- numeric(n.chains)
+        pD <- numeric(n.chains) # nolint: object_name_linter.
         DIC <- numeric(n.chains)
         for (i in 1:n.chains) {
-          pD[i] <- var(deviance[, i]) / 2
+          pD[i] <- var(deviance[, i]) / 2 # nolint: object_name_linter.
           DIC[i] <- mean(deviance[, i]) + pD[i]
         }
         all <- c(all, list(

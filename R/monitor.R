@@ -1,5 +1,7 @@
+# nolint start: object_name_linter.
 "monitor" <-
   function(a, n.chains = dim(a)[2], trans = NULL, keep.all = FALSE, Rupper.keep = FALSE) {
+    # nolint end
     ## If keep.all=T:  a is a n x m x k array:
     ##   m sequences of length n, k variables measured
     ## If keep.all=F:  a is a 2n x m x k array (first half will be discarded)

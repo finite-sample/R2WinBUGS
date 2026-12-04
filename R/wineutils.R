@@ -1,4 +1,4 @@
-findUnixBinary <- function(x) {
+findUnixBinary <- function(x) { # nolint: object_name_linter.
   ## --- Environmental variable ---
   tmp <- Sys.getenv(toupper(x))
   if (nchar(tmp) != 0 && file.exists(tmp)) {
@@ -30,8 +30,8 @@ findUnixBinary <- function(x) {
   stop(paste("couldn't find", x, "binary file"))
 }
 
-native2win <- function(x, useWINE = .Platform$OS.type != "windows",
-                       newWINE = TRUE, WINEPATH = NULL) {
+native2win <- function(x, useWINE = .Platform$OS.type != "windows", # nolint: object_name_linter.
+                       newWINE = TRUE, WINEPATH = NULL) { # nolint: object_name_linter.
   if (is.R()) {
     ## Translate Unix path to Windows (wine) path
     if (useWINE) {
@@ -50,8 +50,8 @@ native2win <- function(x, useWINE = .Platform$OS.type != "windows",
   }
 }
 
-win2native <- function(x, useWINE = .Platform$OS.type != "windows",
-                       newWINE = TRUE, WINEPATH = NULL) {
+win2native <- function(x, useWINE = .Platform$OS.type != "windows", # nolint: object_name_linter.
+                       newWINE = TRUE, WINEPATH = NULL) { # nolint: object_name_linter.
   ## Translate Windows path to native (unix) path
   if (useWINE) {
     if (newWINE) {
@@ -65,7 +65,7 @@ win2native <- function(x, useWINE = .Platform$OS.type != "windows",
   }
 }
 
-winedriveMap <- function(config = "~/.wine/config") {
+winedriveMap <- function(config = "~/.wine/config") { # nolint: object_name_linter.
   ## Get drive mapping table from ~/.wine/config
   if (!file.exists(config)) {
     return(NULL)
@@ -89,7 +89,7 @@ winedriveMap <- function(config = "~/.wine/config") {
   data.frame(drive = I(drive), path = I(dir), row.names = NULL)
 }
 
-winedriveTr <- function(windir, DriveTable = winedriveMap()) {
+winedriveTr <- function(windir, DriveTable = winedriveMap()) { # nolint: object_name_linter.
   ## Translate Windows path to native (Unix) path
   win.dr <- substr(windir, 1, 2)
   ind <- pmatch(toupper(win.dr), DriveTable$drive)
@@ -97,7 +97,7 @@ winedriveTr <- function(windir, DriveTable = winedriveMap()) {
   sub(win.dr, native.dr, windir)
 }
 
-winedriveRTr <- function(unixpath, DriveTable = winedriveMap()) {
+winedriveRTr <- function(unixpath, DriveTable = winedriveMap()) { # nolint: object_name_linter.
   ## Translate Unix path to Windows (wine) path
   blocks <- strsplit(unixpath, "/")[[1]]
   cblocks <- c("/", sapply(

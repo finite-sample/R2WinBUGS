@@ -23,7 +23,7 @@ print.bugs <- function(x, digits.summary = 1, ...) {
   }
 
   if (x$isDIC) {
-    msgDICRule <- ifelse(x$DICbyR,
+    msgDICRule <- ifelse(x$DICbyR, # nolint: object_name_linter.
       "(using the rule, pD = var(deviance)/2)", ## Gelman tweak
       "(using the rule, pD = Dbar-Dhat)"
     ) ## BUGS
