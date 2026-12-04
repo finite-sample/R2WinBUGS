@@ -1,1 +1,1 @@
-is.R <- function() TRUE
+is.R <- function() TRUE # nolint: object_name_linter.

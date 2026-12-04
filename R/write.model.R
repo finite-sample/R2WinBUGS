@@ -20,10 +20,10 @@ write.model <- function(model, con = "model.bug", digits = 5) {
 }
 
 
-replaceScientificNotationR <- function(bmodel, digits = 5) {
+replaceScientificNotationR <- function(bmodel, digits = 5) { # nolint: object_name_linter.
   env <- new.env()
-  assign("rSNRidCounter", 0, envir = env)
-  replaceID <- function(bmodel, env, digits = 5) {
+  assign("rSNRidCounter", 0, envir = env) # nolint: object_name_linter.
+  replaceID <- function(bmodel, env, digits = 5) { # nolint: object_name_linter.
     for (i in seq_along(bmodel)) {
       if (length(bmodel[[i]]) == 1) {
         if (as.character(bmodel[[i]]) %in% c(":", "[", "[[")) {
@@ -32,7 +32,7 @@ replaceScientificNotationR <- function(bmodel, digits = 5) {
         is_number <- typeof(bmodel[[i]]) %in% c("double", "integer")
         if (is_number && ((abs(bmodel[[i]]) < 1e-3) || (abs(bmodel[[i]]) > 1e+4))) {
           counter <- get("rSNRidCounter", envir = env) + 1
-          assign("rSNRidCounter", counter, envir = env)
+          assign("rSNRidCounter", counter, envir = env) # nolint: object_name_linter.
           id <- paste("rSNRid", counter, sep = "")
           assign(id, formatC(bmodel[[i]], digits = digits, format = "E"), envir = env)
           bmodel[[i]] <- id
@@ -51,33 +51,33 @@ replaceScientificNotationR <- function(bmodel, digits = 5) {
 }
 
 
-replaceScientificNotationS <- function(text) {
+replaceScientificNotationS <- function(text) { # nolint: object_name_linter.
   ## Change the format of any numbers in "text" that are in S-PLUS
   ## scientific notation to WinBUGS scientific notation
 
   ## First, handle the positive exponents
   ## Find the first instance
   ## Note that the number may or may not have a decimal point.
-  sciNoteLoc <- regexpr("[0-9]*\\.{0,1}[0-9]*e\\+0[0-9]{2}", text)
+  sciNoteLoc <- regexpr("[0-9]*\\.{0,1}[0-9]*e\\+0[0-9]{2}", text) # nolint: object_name_linter.
 
   ## For every instance, replace the number
   while (sciNoteLoc > -1) {
-    sciNoteEnd <- sciNoteLoc + attr(sciNoteLoc, "match.length") - 1
-    sciNote <- substring(text, sciNoteLoc, sciNoteEnd)
+    sciNoteEnd <- sciNoteLoc + attr(sciNoteLoc, "match.length") - 1 # nolint: object_name_linter.
+    sciNote <- substring(text, sciNoteLoc, sciNoteEnd) # nolint: object_name_linter.
     text <- gsub(sciNote, toSingleS4(sciNote), text)
-    sciNoteLoc <- regexpr("[0-9]*\\.{0,1}[0-9]*e\\+0[0-9]{2}", text)
+    sciNoteLoc <- regexpr("[0-9]*\\.{0,1}[0-9]*e\\+0[0-9]{2}", text) # nolint: object_name_linter.
   }
 
   ## Then, handle the negative exponents
   ## Find the first instance
-  sciNoteLoc <- regexpr("[0-9]*\\.{0,1}[0-9]*e\\-0[0-9]{2}", text)
+  sciNoteLoc <- regexpr("[0-9]*\\.{0,1}[0-9]*e\\-0[0-9]{2}", text) # nolint: object_name_linter.
 
   ## For every instance, replace the number
   while (sciNoteLoc > -1) {
-    sciNoteEnd <- sciNoteLoc + attr(sciNoteLoc, "match.length") - 1
-    sciNote <- substring(text, sciNoteLoc, sciNoteEnd)
+    sciNoteEnd <- sciNoteLoc + attr(sciNoteLoc, "match.length") - 1 # nolint: object_name_linter.
+    sciNote <- substring(text, sciNoteLoc, sciNoteEnd) # nolint: object_name_linter.
     text <- gsub(sciNote, toSingleS4(sciNote), text)
-    sciNoteLoc <- regexpr("[0-9]*\\.{0,1}[0-9]*e\\-0[0-9]{2}", text)
+    sciNoteLoc <- regexpr("[0-9]*\\.{0,1}[0-9]*e\\-0[0-9]{2}", text) # nolint: object_name_linter.
   }
 
   text

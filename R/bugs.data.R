@@ -30,7 +30,7 @@
 ## S-PLUS is no longer supported (is.R() is always TRUE), so the S-PLUS
 ## implementations of these were removed; the stubs keep codetools quiet
 ## about the remaining unreachable S-PLUS branches that call them.
-toSingleS4 <- function(...) {
+toSingleS4 <- function(...) { # nolint: object_name_linter.
   stop("This function is not intended to be called in R!")
 }
-"writeDatafileS4" <- toSingleS4
+"writeDatafileS4" <- toSingleS4 # nolint: object_name_linter.

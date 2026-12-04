@@ -1,8 +1,10 @@
 "bugs.script" <-
   function(parameters.to.save, n.chains, n.iter, n.burnin,
            n.thin, model.file, debug = FALSE, is.inits, bin,
-           DIC = FALSE, useWINE = .Platform$OS.type != "windows",
+           DIC = FALSE, useWINE = .Platform$OS.type != "windows", # nolint: object_name_linter.
+           # nolint start: object_name_linter.
            newWINE = TRUE, WINEPATH = NULL, bugs.seed = NULL, summary.only = FALSE,
+           # nolint end
            save.history = TRUE, bugs.data.file, bugs.inits.files,
            over.relax = FALSE) {
     ## Write file script.txt for Bugs
@@ -29,15 +31,19 @@
     coda <- file.path(working.directory, "coda")
     coda <- native2win(coda, useWINE = useWINE, newWINE = newWINE, WINEPATH = WINEPATH)
 
-    logFile <- file.path(working.directory, "log.odc")
+    logFile <- file.path(working.directory, "log.odc") # nolint: object_name_linter.
+    # nolint start: object_name_linter.
     logFile <- native2win(logFile, useWINE = useWINE, newWINE = newWINE, WINEPATH = WINEPATH)
-    logFileTxt <- file.path(working.directory, "log.txt")
+    # nolint end
+    logFileTxt <- file.path(working.directory, "log.txt") # nolint: object_name_linter.
+    # nolint start: object_name_linter.
     logFileTxt <- native2win(logFileTxt, useWINE = useWINE, newWINE = newWINE, WINEPATH = WINEPATH)
+    # nolint end
 
     inits <- paste(working.directory, "/", bugs.inits.files, sep = "")
     inits <- sapply(inits,
       useWINE = useWINE, newWINE = newWINE, WINEPATH = WINEPATH,
-      function(x, useWINE, newWINE, WINEPATH) {
+      function(x, useWINE, newWINE, WINEPATH) { # nolint: object_name_linter.
         native2win(x, useWINE = useWINE, newWINE = newWINE, WINEPATH = WINEPATH)
       }
     )
@@ -52,7 +58,7 @@
       bugs.seed.cmd <- paste("set.seed(", bugs.seed, ")\n", sep = "")
     }
 
-    thinUpdate <- paste("thin.updater (", n.thin, ")\n",
+    thinUpdate <- paste("thin.updater (", n.thin, ")\n", # nolint: object_name_linter.
       "update (", ceiling(n.burnin / n.thin), ")\n",
       sep = ""
     )

@@ -1,6 +1,6 @@
 "bugs.plot.summary" <-
   function(sims, ...) {
-    isDIC <- sims$isDIC
+    isDIC <- sims$isDIC # nolint: object_name_linter.
 
     on_windows_device <- .Device == "windows" ||
       (.Device == "null device" && options("device") == "windows")

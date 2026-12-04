@@ -1,7 +1,7 @@
 "bugs.run" <-
   function(n.burnin, bugs.directory,
-           useWINE = .Platform$OS.type != "windows", WINE = NULL,
-           newWINE = TRUE, WINEPATH = NULL) {
+           useWINE = .Platform$OS.type != "windows", WINE = NULL, # nolint: object_name_linter.
+           newWINE = TRUE, WINEPATH = NULL) { # nolint: object_name_linter.
     if (useWINE && !is.R()) {
       stop("Non-Windows platforms not yet supported in R2WinBUGS for S-PLUS")
     }
@@ -17,9 +17,9 @@
 
     ## Return the lengths of the adaptive phases to their original settings
     if (is.R()) {
-      .fileCopy <- file.copy
+      .fileCopy <- file.copy # nolint: object_name_linter.
     } else {
-      .fileCopy <- splus.file.copy
+      .fileCopy <- splus.file.copy # nolint: object_name_linter.
     }
     on.exit(try(.fileCopy(
       file.path(bugs.directory, "System/Rsrc/Registry_Rsave.odc"),
@@ -40,14 +40,14 @@
     }
 
     ## Call Bugs and have it run with script.txt
-    bugsCall <- paste("\"", dos.location, "\" /par \"",
+    bugsCall <- paste("\"", dos.location, "\" /par \"", # nolint: object_name_linter.
       native2win(file.path(getwd(), "script.txt"),
         useWINE = useWINE, newWINE = newWINE, WINEPATH = WINEPATH
       ),
       "\"",
       sep = ""
     )
-    if (useWINE) bugsCall <- paste(WINE, bugsCall)
+    if (useWINE) bugsCall <- paste(WINE, bugsCall) # nolint: object_name_linter.
     temp <- system(bugsCall)
     if (temp == -1) {
       stop("Error in bugs.run().\nCheck that WinBUGS is in the specified directory.")

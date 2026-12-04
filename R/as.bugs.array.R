@@ -1,5 +1,5 @@
 as.bugs.array <- function(sims.array, model.file = NULL, program = NULL,
-                          DIC = FALSE, DICOutput = NULL,
+                          DIC = FALSE, DICOutput = NULL, # nolint: object_name_linter.
                           n.iter = NULL, n.burnin = 0, n.thin = 1) {
   ## Jouni Kerman's function to convert a 3-way array to a Bugs object
   ##
@@ -137,10 +137,10 @@ as.bugs.array <- function(sims.array, model.file = NULL, program = NULL,
   if (DIC && is.null(DICOutput)) { ## calculate DIC from deviance
     deviance <- all$sims.array[, , dim(sims.array)[3], drop = FALSE]
     dim(deviance) <- dim(deviance)[1:2]
-    pD <- numeric(n.chains)
+    pD <- numeric(n.chains) # nolint: object_name_linter.
     DIC <- numeric(n.chains)
     for (i in 1:n.chains) {
-      pD[i] <- var(deviance[, i]) / 2
+      pD[i] <- var(deviance[, i]) / 2 # nolint: object_name_linter.
       DIC[i] <- mean(deviance[, i]) + pD[i]
     }
     all <- c(all, list(
